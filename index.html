@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="AI Model Arena by @TlxkVoid: race GPT, Claude, Gemini, and Grok on the same prompt with live latency and token telemetry."
+    />
+    <meta name="theme-color" content="#05060b" />
+    <meta property="og:title" content="AI Model Arena" />
+    <meta property="og:url" content="https://tilak2022.github.io/ai-model-arena/" />
+    <meta property="og:image" content="https://tilak2022.github.io/ai-model-arena/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://tilak2022.github.io/ai-model-arena/og.jpg" />
+    <title>AI Model Arena · @TlxkVoid</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="void-grid" aria-hidden="true"></div>
+    <div class="void-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div>
+          <p class="eyebrow">Frontier telemetry</p>
+          <h1>AI Model Arena</h1>
+        </div>
+      </div>
+      <nav class="top-links" aria-label="Creator links">
+        <a href="https://x.com/TlxkVoid" target="_blank" rel="noopener noreferrer">@TlxkVoid</a>
+        <a href="https://tilak2022.github.io/ai-release-tracker/" target="_blank" rel="noopener noreferrer"
+          >Daily AI Release Tracker</a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="hero-kicker">GPT · Claude · Gemini · Grok</p>
+        <h2>One prompt. Four models. A race you can screenshot.</h2>
+        <p class="hero-copy">
+          Watch the same prompt stream across four frontier models with ticking TTFT, latency, tokens/sec, and token
+          counts. Demo Battles run instantly. Live Mode uses your own OpenRouter key.
+        </p>
+      </section>
+
+      <section class="control-deck" aria-label="Arena controls">
+        <div class="mode-row">
+          <div class="segmented" role="tablist" aria-label="Arena mode">
+            <button class="seg active" id="mode-demo" role="tab" aria-selected="true" type="button">Demo Battles</button>
+            <button class="seg" id="mode-live" role="tab" aria-selected="false" type="button">Live Mode (BYOK)</button>
+          </div>
+          <label class="toggle">
+            <input id="blind-toggle" type="checkbox" />
+            <span>Blind Mode</span>
+          </label>
+          <button class="ghost" id="open-live-settings" type="button">Key &amp; models</button>
+        </div>
+
+        <div class="battle-row" id="battle-row" aria-label="Demo battles"></div>
+
+        <label class="prompt-label" for="prompt-input">Prompt</label>
+        <textarea id="prompt-input" rows="4" maxlength="2000" spellcheck="true"></textarea>
+
+        <div class="model-toggles" id="model-toggles" aria-label="Models in this race"></div>
+
+        <div class="action-row">
+          <button class="primary" id="run-btn" type="button">Run battle</button>
+          <button class="ghost" id="stop-btn" type="button" disabled>Stop</button>
+          <p class="status-line" id="status-line">Demo Benchmark · pick a battle and race.</p>
+        </div>
+      </section>
+
+      <section class="arena" id="arena" aria-live="polite"></section>
+
+      <section class="after-race" id="after-race" hidden>
+        <div class="winner-banner" id="winner-banner"></div>
+        <div class="share-row">
+          <button class="primary" id="png-btn" type="button">Download PNG Card</button>
+          <button class="ghost" id="share-btn" type="button">Share on X</button>
+        </div>
+      </section>
+
+      <section class="leaderboard" aria-labelledby="leaderboard-title">
+        <div class="section-head">
+          <h3 id="leaderboard-title">Session leaderboard</h3>
+          <button class="text-btn" id="reset-board" type="button">Reset</button>
+        </div>
+        <p class="muted">Blind Mode votes stay in this browser. Speed is average tokens/sec after each finished race.</p>
+        <div class="board-grid" id="board-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built for
+        <a href="https://x.com/TlxkVoid" target="_blank" rel="noopener noreferrer">@TlxkVoid</a>
+        · AI &amp; Frontier Tech
+      </p>
+      <p>
+        Follow new drops on the
+        <a href="https://tilak2022.github.io/ai-release-tracker/" target="_blank" rel="noopener noreferrer"
+          >Daily AI Release Tracker</a
+        >
+      </p>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="drawer" id="live-drawer" hidden aria-labelledby="drawer-title" role="dialog" aria-modal="true">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">Bring your own key</p>
+          <h3 id="drawer-title">Live Mode (BYOK)</h3>
+        </div>
+        <button class="icon-btn" id="close-drawer" type="button" aria-label="Close Live Mode settings">×</button>
+      </div>
+      <p class="muted">
+        Your OpenRouter key is stored only in this browser’s localStorage and sent directly to
+        <code>https://openrouter.ai/api/v1/chat/completions</code>. It never touches a server we control.
+      </p>
+      <label class="prompt-label" for="api-key">OpenRouter API key</label>
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-v1-…" />
+      <div class="drawer-actions">
+        <button class="primary" id="save-key" type="button">Save key</button>
+        <button class="ghost" id="clear-key" type="button">Clear Key</button>
+      </div>
+      <p class="key-state" id="key-state">No key saved.</p>
+
+      <h4>Model IDs</h4>
+      <p class="muted">Defaults track current OpenRouter aliases and flagship IDs. Edit any slot if you want a different race.</p>
+      <div class="model-fields" id="model-fields"></div>
+      <button class="ghost full" id="reset-models" type="button">Restore default model IDs</button>
+    </aside>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
