@@ -1,0 +1,649 @@
+@font-face {
+  font-family: Outfit;
+  src: url("./fonts/outfit-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("./fonts/outfit-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("./fonts/outfit-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Outfit;
+  src: url("./fonts/outfit-700.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/plex-400.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/plex-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("./fonts/plex-600.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --void: #05060b;
+  --obsidian: #0b0d16;
+  --panel: #10131f;
+  --panel-2: #15192a;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #e8edf7;
+  --muted: #8b93a7;
+  --cyan: #7cf0ff;
+  --gpt: #3dffb0;
+  --claude: #ff8f5a;
+  --gemini: #5ec8ff;
+  --grok: #c9a6ff;
+  --danger: #ff6b8a;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--void);
+  color: var(--text);
+  font-family: Outfit, "Segoe UI", sans-serif;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.void-grid,
+.void-glow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.void-grid {
+  background-image:
+    linear-gradient(rgba(124, 240, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 240, 255, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at 50% 0%, black, transparent 78%);
+}
+
+.void-glow {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(61, 255, 176, 0.12), transparent 28%),
+    radial-gradient(circle at 88% 0%, rgba(201, 166, 255, 0.12), transparent 26%),
+    radial-gradient(circle at 70% 80%, rgba(94, 200, 255, 0.08), transparent 30%);
+}
+
+.topbar,
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 22px 28px 8px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(124, 240, 255, 0.35);
+  border-radius: 12px;
+  color: var(--cyan);
+  box-shadow: 0 0 24px rgba(124, 240, 255, 0.18);
+}
+
+.eyebrow,
+.hero-kicker,
+.prompt-label {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.top-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: 14px;
+}
+
+main {
+  width: min(1280px, calc(100% - 32px));
+  margin: 0 auto 48px;
+}
+
+.hero {
+  padding: 28px 0 18px;
+}
+
+.hero h2 {
+  margin-top: 8px;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  max-width: 16ch;
+}
+
+.hero-copy {
+  max-width: 62ch;
+  color: #c5cde0;
+  line-height: 1.55;
+}
+
+.control-deck,
+.leaderboard,
+.card,
+.drawer,
+.after-race {
+  background: linear-gradient(180deg, rgba(21, 25, 42, 0.92), rgba(12, 14, 24, 0.92));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.control-deck,
+.leaderboard,
+.after-race {
+  border-radius: 22px;
+  padding: 18px;
+}
+
+.mode-row,
+.action-row,
+.share-row,
+.section-head,
+.drawer-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.drawer-head {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.mode-row {
+  justify-content: space-between;
+}
+
+.segmented {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #090b13;
+  border: 1px solid var(--line);
+}
+
+.seg,
+.ghost,
+.primary,
+.text-btn,
+.icon-btn,
+.chip,
+.vote-btn,
+.model-pill {
+  border: 0;
+  cursor: pointer;
+}
+
+.seg {
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.seg.active {
+  background: #171c2e;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(124, 240, 255, 0.25);
+}
+
+.toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--text);
+  user-select: none;
+}
+
+.toggle input {
+  accent-color: var(--cyan);
+  width: 16px;
+  height: 16px;
+}
+
+.battle-row,
+.model-toggles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.chip,
+.model-pill {
+  background: #0c0f1a;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.chip.active,
+.model-pill.on {
+  border-color: rgba(124, 240, 255, 0.45);
+  box-shadow: 0 0 0 1px rgba(124, 240, 255, 0.12);
+}
+
+.model-pill.off {
+  opacity: 0.45;
+}
+
+.prompt-label {
+  display: block;
+  margin: 8px 0;
+}
+
+textarea,
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  background: #090b13;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+textarea:focus,
+input:focus,
+button:focus-visible {
+  outline: 2px solid rgba(124, 240, 255, 0.55);
+  outline-offset: 2px;
+}
+
+.action-row {
+  margin-top: 14px;
+}
+
+.primary,
+.ghost {
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.primary {
+  background: linear-gradient(180deg, #9af7ff, #5ad7ea);
+  color: #041016;
+  font-weight: 700;
+}
+
+.ghost,
+.icon-btn,
+.text-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.ghost:disabled,
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status-line,
+.muted,
+.key-state {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+.arena {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.card {
+  border-radius: 18px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.card-sub,
+.badge,
+.metric span,
+.telemetry {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.card-sub {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.badge {
+  align-self: start;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 4px 7px;
+}
+
+.card-body {
+  flex: 1;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 280px;
+  line-height: 1.45;
+  font-size: 14px;
+  color: #dbe3f4;
+}
+
+.card-body.streaming::after {
+  content: "▍";
+  color: var(--cyan);
+  animation: blink 1s steps(1) infinite;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.metric {
+  background: #090b13;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.vote-btn {
+  margin: 0 14px 14px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.card.error {
+  border-color: rgba(255, 107, 138, 0.45);
+}
+
+.card.winner {
+  box-shadow: 0 0 0 1px currentColor, 0 0 28px rgba(124, 240, 255, 0.12);
+}
+
+.after-race {
+  margin-bottom: 16px;
+}
+
+.winner-banner {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.leaderboard {
+  margin-top: 8px;
+}
+
+.section-head {
+  justify-content: space-between;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.board-card {
+  background: #090b13;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.board-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0 28px 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 4, 8, 0.72);
+  z-index: 20;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(440px, 100%);
+  height: 100%;
+  z-index: 21;
+  padding: 22px;
+  overflow: auto;
+  border-radius: 0;
+}
+
+.drawer h4 {
+  margin: 22px 0 8px;
+}
+
+.model-fields {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.full {
+  width: 100%;
+}
+
+code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--cyan);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .arena,
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar,
+  .footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  main {
+    width: min(1280px, calc(100% - 20px));
+  }
+
+  .hero h2 {
+    max-width: none;
+  }
+
+  .arena,
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .card-body {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 390px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .top-links {
+    justify-content: flex-start;
+  }
+
+  .seg,
+  .chip,
+  .primary,
+  .ghost {
+    font-size: 14px;
+  }
+
+  .control-deck,
+  .leaderboard,
+  .after-race {
+    padding: 14px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-body.streaming::after {
+    animation: none;
+  }
+}
